@@ -7,27 +7,27 @@ import streamlit as st
 def create_regimen_database():
     return {
         "chemo": {
-            "ddAC-T": (
-                "**剂量密集(Dose-Dense) AC-T方案 (高危优选) [NCCN, CSCO]:**\n"
-                "  - **AC部分:** 多柔比星(Adriamycin) [BSA] + 环磷酰胺(Cyclophosphamide) [BSA]。每2周一次，共4个周期。通常需预防性使用升白针(G-CSF)。\n"
-                "  - **T部分:** 紫杉醇(Paclitaxel) [BSA]。每2周一次，共4个周期。"
+             "ddEC-T": (
+                "**剂量密集(Dose-Dense) EC-T方案 (高危优选) [NCCN, CSCO]:**\n"
+                "  - **EC部分:** 表柔比星(Adriamycin) [BSA 75-100mg/m2 D1 静注] + 环磷酰胺(Cyclophosphamide) [BSA 600mg/m2 D1 静注]。每2周一次，共4个周期。通常需预防性使用升白针(G-CSF)。\n"
+                "  - **T部分:** 紫杉醇(Paclitaxel) [BSA 175mg/m2 D1 静注]。每2周一次，共4个周期。"
             ),
-            "AC-T": (
-                "**标准AC-T方案 [NCCN, CSCO]:**\n"
-                "  - **AC部分:** 多柔比星 + 环磷酰胺。每3周一次，共4个周期。\n"
-                "  - **T部分:** 多西他赛(Docetaxel) [BSA] 或 紫杉醇(Paclitaxel) [BSA]。每3周一次，共4个周期。"
+            "EC-T": (
+                "**标准EC-T方案 [NCCN, CSCO]:**\n"
+                "  - **EC部分:** 表柔比星  [BSA 75-100mg/m2 D1 静注]+ 环磷酰胺 [BSA 600mg/m2 D1 静注]。每3周一次，共4个周期。\n"
+                "  - **T部分:** 多西他赛(Docetaxel) [BSA 80-100mg/m2 D1 静注]] 或 紫杉醇(Paclitaxel) [BSA 175mg/m2 D1 静注]。每3周一次，共4个周期。"
             ),
             "TC": (
                 "**TC方案 (中低危或不耐受蒽环者) [NCCN]:**\n"
-                "  - 多西他赛(Docetaxel) [BSA] + 环磷酰胺(Cyclophosphamide) [BSA]。每3周一次，共4-6个周期。"
+                "  - 多西他赛(Docetaxel) [BSA 75mg/m2 D1 静注] + 环磷酰胺(Cyclophosphamide) [BSA 600mg/m2 D1 静注]。每3周一次，共4-6个周期。"
             ),
             "TCH": (
                 "**TCH方案 (HER2阳性非高危) [NCCN]:**\n"
-                "  - 多西他赛 [BSA] + 卡铂(Carboplatin) [BSA] + 曲妥珠单抗。每3周一次，共6个周期。"
+                "  - 多西他赛 [BSA 75mg/m2 D1 静注] + 环磷酰胺(Cyclophosphamide) [BSA 600mg/m2 D1 静注] 共4个周期。+ 曲妥珠单抗 [首剂8mg/KG,维持6mg/KG D1 静注] 每3周一次，共17个周期。"
             ),
             "TCHP": (
                 "**TCH-P方案 (HER2阳性高危) [NCCN, CSCO]:**\n"
-                "  - 多西他赛 [BSA] + 卡铂 [BSA] + 曲妥珠单抗 + 帕妥珠单抗。每3周一次，共6个周期。"
+                "  - 多西他赛 [BSA 75mg/m2 D1 静注]] + 卡铂 [BSA AUC=6 D1 静注] 共6个周期+ 曲妥珠单抗 [首剂8mg/KG,维持6mg/KG D1 静注]  + 帕妥珠单抗 [首剂840mg,维持420mg D1 静注] 。每3周一次，共18个周期。"
             )
         },
         "endocrine": {
@@ -247,4 +247,5 @@ elif page == 'show_results':
     if st.button("重新开始"):
         set_page('start')
         st.session_state.storage = {}
+
         st.rerun()
