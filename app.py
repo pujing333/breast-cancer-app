@@ -96,7 +96,7 @@ def get_detailed_recommendation_text(storage, regimens):
         else: text += regimens['endocrine']['ai'] + "\n"
     elif subtype == "Luminal B型 (HER2阴性)" and stage != "IV期":
         text += "#### 核心: 化疗 + 内分泌治疗 ± 靶向\n**A. 化疗方案选项:**\n"
-        text += regimens['chemo']['ddAC-T'] + "\n" + regimens['chemo']['TC'] + "\n\n"
+        text += regimens['chemo']['ddEC-T'] + "\n" + regimens['chemo']['TC'] + "\n\n"
         text += "**B. 内分泌治疗方案 (化疗后):**\n"
         if meno == 'pre': text += "(高危推荐) " + regimens['endocrine']['ofs'] + "\n" + regimens['endocrine']['ai'] + "\n"
         else: text += regimens['endocrine']['ai'] + "\n"
@@ -249,3 +249,4 @@ elif page == 'show_results':
         st.session_state.storage = {}
 
         st.rerun()
+
